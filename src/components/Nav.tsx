@@ -52,9 +52,7 @@ function Nav() {
 
   const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
     `relative flex h-full items-center px-3 font-semibold text-sm transition-colors ${
-      isActive
-        ? "text-primary"
-        : "text-muted-foreground hover:text-foreground"
+      isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
     }`;
 
   const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -67,8 +65,21 @@ function Nav() {
   return (
     <>
       {/* Primary navbar */}
-      <nav className="fixed z-40 top-0 w-full border-b border-accent bg-background px-4">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between">
+      <nav className="fixed z-40 top-0 w-full border-b border-accent bg-background">
+        <div className="bg-primary w-full flex justify-center p-2">
+          <p className="w-fit text-primary-foreground text-sm">
+            Need help now? Call or text{" "}
+            <a href="tel:988" className="underline font-semibold">
+              988
+            </a>{" "}
+            . Emergency:{" "}
+            <a href="tel:911" className="underline font-semibold">
+              911
+            </a>{" "}
+            .
+          </p>
+        </div>
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-0">
           {/* Logo placeholder */}
           <div className="flex-shrink-0">
             <div className="text-sm md:text-base font-bold text-foreground">
